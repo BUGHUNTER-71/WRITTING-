@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>My Study Vault — আপনার ব্যক্তিগত স্টাডি হাব</title>
+<meta name="description" content="পড়াশোনার সবকিছু এক জায়গায় — নোট, PDF, ভিডিও, ফোল্ডার, রিভিশন, পোমোডোরো আর অগ্রগতির হিসাব।" />
+<meta name="theme-color" content="#06080f" />
+<meta name="color-scheme" content="dark light" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="My Study Vault — আপনার ব্যক্তিগত স্টাডি হাব" />
+<meta property="og:description" content="নোট, PDF, ভিডিও, ফোল্ডার, রিভিশন, পোমোডোরো আর অগ্রগতির হিসাব — সব এক জায়গায়, ব্রাউজারেই সংরক্ষিত।" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b7cf6'/%3E%3Cstop offset='1' stop-color='%234d8df0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M17 20.5c0-1.6 1.3-2.9 2.9-2.9H30c1.4 0 2.7.8 3.4 2 .7-1.2 2-2 3.4-2h10.1c1.6 0 2.9 1.3 2.9 2.9v22.4c0 1.6-1.3 2.9-2.9 2.9H37c-1.3 0-2.3 1-2.3 2.3h-5.4c0-1.3-1-2.3-2.3-2.3H19.9c-1.6 0-2.9-1.3-2.9-2.9V20.5z' fill='white' opacity='.92'/%3E%3Cpath d='M33.4 22v21.3M19 27h11M19 33h11M37 27h11M37 33h11' stroke='%236d5ef0' stroke-width='2' stroke-linecap='round' opacity='.55'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="styles.css?v=3">
+</head>
+
+<body>
+<!-- ============================================================ -->
+<!-- TOP BAR                                                      -->
+<!-- ============================================================ -->
+<header class="topbar">
+  <div class="container topbar-inner">
+    <button class="brand" data-view="vault" title="ভল্টে যান">
+      <span class="brand-mark"><i data-lucide="library-big"></i></span>
+      <span class="brand-text">
+        <strong>My Study Vault</strong>
+        <small>পড়াশোনার ব্যক্তিগত ঠিকানা</small>
+      </span>
+    </button>
+
+    <nav class="nav-pill" aria-label="প্রধান মেনু">
+      <button class="nav-link on" data-view="vault"><i data-lucide="layout-grid"></i><span>ভল্ট</span></button>
+      <button class="nav-link" data-view="hub"><i data-lucide="clapperboard"></i><span>স্টাডি হাব</span></button>
+      <button class="nav-link" data-view="stats"><i data-lucide="bar-chart-3"></i><span>পরিসংখ্যান</span></button>
+    </nav>
+
+    <div class="topbar-actions">
+      <button class="search-trigger" id="open-palette" title="কমান্ড প্যালেট (Ctrl+K)">
+        <i data-lucide="search"></i><span>খুঁজুন বা কমান্ড দিন…</span><kbd>Ctrl K</kbd>
+      </button>
+      <button class="icon-btn" id="theme-toggle" title="থিম বদলান"><i data-lucide="moon"></i></button>
+      <button class="icon-btn" id="open-backup" title="ব্যাকআপ ও রিস্টোর"><i data-lucide="cloud"></i></button>
+      <button class="btn btn-primary" data-open-add><i data-lucide="plus"></i><span>নতুন</span></button>
+    </div>
+  </div>
+
+  <nav class="container mobile-nav" aria-label="মোবাইল মেনু">
+    <button class="nav-link on" data-view="vault"><i data-lucide="layout-grid"></i><span>ভল্ট</span></button>
+    <button class="nav-link" data-view="hub"><i data-lucide="clapperboard"></i><span>হাব</span></button>
+    <button class="nav-link" data-view="stats"><i data-lucide="bar-chart-3"></i><span>হিসাব</span></button>
+    <button class="nav-link" id="mobile-search"><i data-lucide="search"></i><span>খুঁজুন</span></button>
+  </nav>
+</header>
+
+<main class="container">
+
+  <!-- ============================================================ -->
+  <!-- VAULT                                                        -->
+  <!-- ============================================================ -->
+  <section id="view-vault" class="view active">
+    <div class="hero-layout">
+      <div class="hero panel">
+        <p class="eyebrow"><i data-lucide="sparkles"></i><span id="greeting">শুভ সকাল</span></p>
+        <h2 class="hero-title">আজ যা শিখবেন, <span class="grad-text">সেটাই কালকের শক্তি</span>।</h2>
+        <p class="hero-sub"><span id="today-date"></span> · <span id="hero-sub-extra">নিজের গতিতে এগিয়ে চলুন</span></p>
+        <div class="hero-stats">
+          <div class="hero-stat"><b id="h-total">0</b><span>মোট আইটেম</span></div>
+          <div class="hero-stat"><b id="h-studied">0</b><span>পড়া শেষ</span></div>
+          <div class="hero-stat"><b id="h-streak" class="hot">0</b><span>দিনের স্ট্রিক</span></div>
+          <div class="hero-stat"><b id="h-review">0</b><span>রিভিশন বাকি</span></div>
+        </div>
+      </div>
+
+      <div class="goal-card panel">
+        <div class="goal-ring">
+          <svg viewBox="0 0 92 92" aria-hidden="true">
+            <circle class="track" cx="46" cy="46" r="40"></circle>
+            <circle class="value" id="goal-ring-value" cx="46" cy="46" r="40" stroke-dasharray="251.33" stroke-dashoffset="251.33"></circle>
+          </svg>
+          <div class="inner"><b id="goal-pct">0%</b><span>লক্ষ্য</span></div>
+        </div>
+        <div class="goal-info">
+          <p>আজকের পড়া</p>
+          <b id="goal-text">0 / 30 মিনিট</b>
+          <small id="goal-hint">আরও ৩০ মিনিট বাকি</small>
+          <button id="goal-settings" class="btn btn-ghost" style="margin-top:.55rem;padding:.35rem .55rem;font-size:.66rem"><i data-lucide="settings-2"></i>লক্ষ্য বদলান</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="continue-card" class="hidden" style="margin-top:1rem">
+      <div class="panel" style="display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;padding:.7rem .95rem">
+        <div style="width:37px;height:37px;border-radius:10px;background:var(--accent-soft);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          <i data-lucide="book-open-check" style="width:17px;height:17px"></i>
+        </div>
+        <div style="min-width:0;flex:1">
+          <p class="faint font-bn" style="font-size:.62rem;letter-spacing:.05em;text-transform:uppercase">আবার শুরু করুন</p>
+          <p id="continue-title" class="font-bn" style="font-weight:600;font-size:.86rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></p>
+        </div>
+        <button id="continue-btn" class="btn btn-soft" style="padding:.45rem .75rem;font-size:.74rem">চালিয়ে যান <i data-lucide="arrow-right"></i></button>
+      </div>
+    </div>
+
+    <div class="vault-layout">
+      <aside class="sidebar">
+        <div class="panel side-card">
+          <div class="side-head">
+            <h3>ফোল্ডার</h3>
+            <button id="new-folder" class="icon-btn xs" title="নতুন ফোল্ডার"><i data-lucide="folder-plus"></i></button>
+          </div>
+          <div id="folder-list"></div>
+
+          <div class="side-sep"></div>
+          <div class="side-head"><h3>ট্যাগ</h3><button id="clear-tag" class="hidden icon-btn xs" title="ট্যাগ ফিল্টার সরান"><i data-lucide="x"></i></button></div>
+          <div id="tag-list" class="tag-cloud"></div>
+          <p id="tag-empty" class="faint font-bn" style="font-size:.68rem;padding:0 .3rem">এখনও কোনো ট্যাগ নেই</p>
+
+          <div class="side-sep"></div>
+          <div class="side-head"><h3>ফিল্টার</h3></div>
+          <label class="check-row"><span><i data-lucide="star" style="color:var(--amber)"></i>গুরুত্বপূর্ণ</span><input id="only-important" type="checkbox" /></label>
+          <label class="check-row"><span><i data-lucide="bookmark" style="color:var(--pink)"></i>পরে পড়ব</span><input id="only-review" type="checkbox" /></label>
+          <label class="check-row"><span><i data-lucide="circle-dashed"></i>অপঠিত</span><input id="only-unstudied" type="checkbox" /></label>
+          <label class="check-row"><span><i data-lucide="pin" style="color:var(--cyan)"></i>পিন করা</span><input id="only-pinned" type="checkbox" /></label>
+
+          <div class="side-sep"></div>
+          <button class="folder-row" data-action="filter-folder" data-id="trash">
+            <i data-lucide="trash-2"></i><span>ট্র্যাশ</span><span class="count" id="trash-count">0</span>
+          </button>
+        </div>
+      </aside>
+
+      <div class="vault-main">
+        <div class="vault-toolbar">
+          <div id="type-chips" class="toolbar-group no-scrollbar" style="overflow-x:auto"></div>
+          <div class="toolbar-group">
+            <select id="subject-filter" class="field" style="width:auto;padding:.44rem .7rem;font-size:.77rem"></select>
+            <select id="sort" class="field" style="width:auto;padding:.44rem .7rem;font-size:.77rem">
+              <option value="newest">নতুন আগে</option>
+              <option value="oldest">পুরনো আগে</option>
+              <option value="az">A → Z</option>
+              <option value="unstudied">অপঠিত আগে</option>
+              <option value="progress">পড়ার অগ্রগতি</option>
+            </select>
+            <div class="seg" id="layout-toggle">
+              <button data-layout="grid" class="on" title="গ্রিড ভিউ"><i data-lucide="grid-2x2"></i></button>
+              <button data-layout="list" title="লিস্ট ভিউ"><i data-lucide="list"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <div id="trash-banner" class="hidden" style="margin-bottom:1rem">
+          <div class="panel" style="display:flex;align-items:center;gap:.65rem;padding:.65rem .85rem;border-color:rgba(251,113,133,.32);flex-wrap:wrap">
+            <i data-lucide="trash-2" style="width:16px;height:16px;color:var(--rose)"></i>
+            <span class="font-bn" style="font-size:.76rem;color:var(--ink-2);flex:1;min-width:180px">ট্র্যাশে থাকা আইটেম দেখছেন। ফিরিয়ে আনতে বা স্থায়ীভাবে মুছতে পারবেন।</span>
+            <button id="empty-trash" class="btn btn-danger" style="padding:.4rem .65rem;font-size:.68rem"><i data-lucide="flame"></i>সব মুছুন</button>
+          </div>
+        </div>
+
+        <div id="vault-grid" class="vault-grid"></div>
+
+        <div id="vault-empty" class="hidden panel empty-state">
+          <div class="empty-ico"><i data-lucide="sparkles"></i></div>
+          <h3 class="font-bn" style="font-weight:700;font-size:1rem">এখানে কিছু নেই</h3>
+          <p class="font-bn faint" style="font-size:.8rem;margin-top:.3rem;line-height:1.7">নতুন আইটেম যোগ করুন, অথবা সার্চ ও ফিল্টার বদলে দেখুন।</p>
+          <button class="btn btn-primary" data-open-add style="margin-top:.95rem"><i data-lucide="plus"></i>নতুন আইটেম</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- STUDY HUB                                                    -->
+  <!-- ============================================================ -->
+  <section id="view-hub" class="view">
+    <div style="margin-top:1.4rem">
+      <h2 class="font-bn" style="font-size:1.35rem;font-weight:700;letter-spacing:-.01em">স্টাডি হাব</h2>
+      <p class="font-bn faint" style="font-size:.78rem;margin-top:.15rem">ভিডিও, বই, নোট আর মনোযোগ — সবকিছু এক জায়গায়।</p>
+    </div>
+
+    <div class="hub-grid">
+      <div style="display:flex;flex-direction:column;gap:1rem;min-width:0">
+        <div class="panel" style="padding:1.1rem">
+          <div class="panel-head">
+            <div>
+              <h3><i data-lucide="clapperboard"></i>ভিডিও ক্লাসরুম</h3>
+              <p>নিজের ফাইল, YouTube বা Google Drive লিংক চালান</p>
+            </div>
+            <div class="toolbar-group">
+              <select id="video-select" class="field" style="width:auto;max-width:190px;padding:.4rem .55rem;font-size:.72rem"></select>
+              <div class="seg" id="size-group">
+                <button data-size="sm">S</button>
+                <button data-size="md" class="on">M</button>
+                <button data-size="lg">L</button>
+                <button data-size="theatre" title="থিয়েটার মোড"><i data-lucide="monitor"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <div id="video-stage" class="video-stage s-md">
+            <div id="video-empty" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.55rem;font-family:var(--font-bn);font-size:.8rem;color:#8b93a8;text-align:center;padding:1.2rem">
+              <i data-lucide="video" style="width:36px;height:36px"></i>
+              <span>কোনো ভিডিও নেই — লাইব্রেরির “আপলোড” থেকে যোগ করুন</span>
+            </div>
+            <video id="hub-video" controls playsinline class="hidden"></video>
+            <iframe id="hub-iframe" class="hidden" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:.8rem">
+            <div class="toolbar-group">
+              <button class="btn btn-ghost" data-skip="-10" style="padding:.42rem .6rem;font-size:.7rem">−10s</button>
+              <button class="btn btn-ghost" data-skip="10" style="padding:.42rem .6rem;font-size:.7rem">+10s</button>
+            </div>
+            <label class="font-bn faint" style="display:flex;align-items:center;gap:.4rem;font-size:.7rem">
+              <i data-lucide="gauge" style="width:14px;height:14px"></i>
+              <select id="speed" class="field" style="width:auto;padding:.3rem .45rem;font-size:.7rem">
+                <option value="0.5">0.5×</option><option value="0.75">0.75×</option>
+                <option value="1" selected>1×</option><option value="1.25">1.25×</option>
+                <option value="1.5">1.5×</option><option value="2">2×</option>
+              </select>
+            </label>
+            <label style="display:flex;align-items:center;gap:.45rem;flex:1;min-width:120px;color:var(--ink-3)">
+              <i data-lucide="volume-2" style="width:14px;height:14px"></i>
+              <input id="volume" type="range" min="0" max="1" step="0.05" value="1" style="width:100%;accent-color:var(--accent)" />
+            </label>
+            <button id="pip" class="btn btn-ghost" style="padding:.4rem .6rem;font-size:.7rem;margin-left:auto"><i data-lucide="picture-in-picture-2"></i>PiP</button>
+          </div>
+        </div>
+
+        <div class="panel" style="padding:1.1rem">
+          <div class="panel-head">
+            <div>
+              <h3><i data-lucide="library"></i>লাইব্রেরি</h3>
+              <p>PDF, নোট ও প্র্যাকটিস শিট</p>
+            </div>
+            <button id="hub-upload-toggle" class="btn btn-soft" style="padding:.42rem .68rem;font-size:.7rem"><i data-lucide="upload"></i>আপলোড</button>
+          </div>
+
+          <div class="seg" id="hub-tabs" style="margin-bottom:.85rem;flex-wrap:wrap">
+            <button data-tab="all" class="on">সব</button>
+            <button data-tab="book">PDF বই</button>
+            <button data-tab="note">নোটস</button>
+            <button data-tab="practice">প্র্যাকটিস</button>
+          </div>
+
+          <form id="hub-upload" class="hidden" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.7rem;padding:.85rem;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)">
+            <div>
+              <label class="label">ধরন</label>
+              <select id="hub-type" class="field"><option value="pdf">PDF বই</option><option value="video">ভিডিও</option></select>
+            </div>
+            <div id="hub-cat-wrap">
+              <label class="label">ক্যাটাগরি</label>
+              <select id="hub-cat" class="field"><option value="book">PDF বই</option><option value="note">নোটস</option><option value="practice">প্র্যাকটিস শিট</option></select>
+            </div>
+            <div><label class="label">শিরোনাম *</label><input id="hub-title" required class="field" placeholder="যেমন: Chemistry Chapter 3" /></div>
+            <div><label class="label">বিষয়</label><input id="hub-subject" list="subject-list" class="field" placeholder="যেমন: Physics" /></div>
+            <div style="grid-column:1/-1"><label class="label">ফাইল *</label><input id="hub-file" type="file" required class="file-input" /></div>
+            <div style="grid-column:1/-1;display:flex;justify-content:flex-end"><button type="submit" class="btn btn-primary" style="padding:.5rem .85rem;font-size:.75rem"><i data-lucide="save"></i>সংরক্ষণ করুন</button></div>
+          </form>
+
+          <div id="hub-list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:.6rem;margin-top:.85rem"></div>
+          <p id="hub-empty" class="hidden faint font-bn" style="text-align:center;padding:2rem 0;font-size:.8rem">এই ক্যাটাগরিতে এখনও কিছু নেই।</p>
+        </div>
+      </div>
+
+      <aside style="display:flex;flex-direction:column;gap:1rem">
+        <div class="panel" style="padding:1.1rem">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <h3 class="font-bn" style="font-size:.85rem;font-weight:700;display:flex;align-items:center;gap:.4rem"><i data-lucide="timer" style="width:15px;height:15px;color:var(--cyan)"></i>পোমোডোরো</h3>
+            <span id="pomo-count" class="faint font-bn" style="font-size:.64rem">আজ: 0 সেশন</span>
+          </div>
+          <div class="pomo-ring">
+            <svg viewBox="0 0 158 158" aria-hidden="true">
+              <circle class="track" cx="79" cy="79" r="69"></circle>
+              <circle class="value" id="pomo-ring-value" cx="79" cy="79" r="69" stroke-dasharray="433.54" stroke-dashoffset="0"></circle>
+            </svg>
+            <div class="inner">
+              <span class="pomo-time" id="pomo-time">25:00</span>
+              <span class="pomo-mode" id="pomo-mode">ফোকাস</span>
+            </div>
+          </div>
+          <div class="pomo-dots" id="pomo-dots"></div>
+          <div style="display:flex;gap:.4rem;margin-top:.9rem">
+            <button id="pomo-toggle" class="btn btn-primary" style="flex:1;padding:.5rem .7rem;font-size:.76rem"><i data-lucide="play"></i>শুরু করুন</button>
+            <button id="pomo-skip" class="icon-btn" title="স্কিপ করুন" style="width:36px;height:36px"><i data-lucide="skip-forward"></i></button>
+            <button id="pomo-reset" class="icon-btn" title="রিসেট" style="width:36px;height:36px"><i data-lucide="rotate-ccw"></i></button>
+          </div>
+        </div>
+
+        <div class="panel" style="padding:1.1rem">
+          <h3 class="font-bn" style="font-size:.85rem;font-weight:700;display:flex;align-items:center;gap:.4rem;margin-bottom:.7rem"><i data-lucide="bookmark" style="width:15px;height:15px;color:var(--pink)"></i>রিভিশন কিউ</h3>
+          <div id="review-list" style="display:flex;flex-direction:column;gap:.4rem;max-height:260px;overflow-y:auto"></div>
+        </div>
+
+        <div class="panel" style="padding:1.1rem">
+          <h3 class="font-bn" style="font-size:.85rem;font-weight:700;display:flex;align-items:center;gap:.4rem;margin-bottom:.7rem"><i data-lucide="list-video" style="width:15px;height:15px;color:var(--accent)"></i>প্লেলিস্ট</h3>
+          <div id="playlist" style="display:flex;flex-direction:column;gap:.4rem;max-height:300px;overflow-y:auto"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- STATS                                                        -->
+  <!-- ============================================================ -->
+  <section id="view-stats" class="view">
+    <div style="margin-top:1.4rem;display:flex;align-items:flex-end;justify-content:space-between;gap:.8rem;flex-wrap:wrap">
+      <div>
+        <h2 class="font-bn" style="font-size:1.35rem;font-weight:700;letter-spacing:-.01em">আপনার অগ্রগতি</h2>
+        <p class="font-bn faint" style="font-size:.78rem;margin-top:.15rem">প্রতিদিনের ছোট ছোট পড়া মিলেই বড় অর্জন।</p>
+      </div>
+      <label class="font-bn faint" style="display:flex;align-items:center;gap:.45rem;font-size:.72rem">
+        দৈনিক লক্ষ্য
+        <select id="goal-select" class="field" style="width:auto;padding:.35rem .55rem;font-size:.72rem">
+          <option value="15">১৫ মিনিট</option>
+          <option value="30" selected>৩০ মিনিট</option>
+          <option value="60">৬০ মিনিট</option>
+          <option value="120">২ ঘণ্টা</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="stats-grid">
+      <div class="panel stat-card">
+        <div class="stat-ico" style="background:var(--accent-soft);color:var(--accent-ink)"><i data-lucide="clock"></i></div>
+        <div><b id="st-minutes">0</b><span>মোট পড়ার সময় (মিনিট)</span></div>
+      </div>
+      <div class="panel stat-card">
+        <div class="stat-ico" style="background:rgba(242,181,68,.14);color:var(--amber)"><i data-lucide="flame"></i></div>
+        <div><b id="st-streak">0</b><span>বর্তমান স্ট্রিক (দিন)</span></div>
+      </div>
+      <div class="panel stat-card">
+        <div class="stat-ico" style="background:rgba(83,200,240,.14);color:var(--cyan)"><i data-lucide="timer"></i></div>
+        <div><b id="st-sessions">0</b><span>পোমোডোরো সেশন</span></div>
+      </div>
+      <div class="panel stat-card">
+        <div class="stat-ico" style="background:rgba(62,207,154,.14);color:var(--emerald)"><i data-lucide="check-check"></i></div>
+        <div><b id="st-completion">0%</b><span>সিলেবাস সম্পন্ন</span></div>
+      </div>
+    </div>
+
+    <div class="chart-grid">
+      <div class="panel chart-panel">
+        <div class="panel-head">
+          <div><h3><i data-lucide="trending-up"></i>গত ৭ দিনের পড়া</h3><p>প্রতিদিন কত মিনিট পড়েছেন</p></div>
+          <span id="week-total" class="faint font-bn" style="font-size:.7rem"></span>
+        </div>
+        <div class="bars" id="week-bars"></div>
+      </div>
+
+      <div class="panel chart-panel">
+        <div class="panel-head">
+          <div><h3><i data-lucide="pie-chart"></i>ধরন অনুযায়ী</h3><p>আইটেমের বণ্টন</p></div>
+        </div>
+        <div class="donut-wrap">
+          <div class="donut" id="type-donut">
+            <div class="donut-center"><b id="donut-total">0</b><span>আইটেম</span></div>
+          </div>
+          <div class="legend" id="type-legend"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-grid">
+      <div class="panel chart-panel">
+        <div class="panel-head">
+          <div><h3><i data-lucide="folder-check"></i>ফোল্ডারের অগ্রগতি</h3><p>কোন ফোল্ডার কতটা শেষ</p></div>
+        </div>
+        <div class="folder-progress" id="folder-progress"></div>
+      </div>
+
+      <div class="panel chart-panel">
+        <div class="panel-head">
+          <div><h3><i data-lucide="book-open"></i>বিষয় অনুযায়ী</h3><p>আইটেম ও সম্পন্নতার হার</p></div>
+        </div>
+        <div id="subject-stats"></div>
+      </div>
+    </div>
+
+    <div class="chart-grid">
+      <div class="panel chart-panel">
+        <div class="panel-head">
+          <div><h3><i data-lucide="calendar-days"></i>স্ট্রিক ক্যালেন্ডার</h3><p>শেষ ১২ সপ্তাহের পড়ার ছাপ</p></div>
+          <span id="heatmap-streak" class="faint font-bn" style="font-size:.7rem"></span>
+        </div>
+        <div class="heatmap-wrap"><div class="heatmap" id="heatmap"></div></div>
+        <div class="hm-legend">
+          <span class="font-bn">কম</span>
+          <span class="hm-cell"></span><span class="hm-cell l1"></span><span class="hm-cell l2"></span><span class="hm-cell l3"></span><span class="hm-cell l4"></span>
+          <span class="font-bn">বেশি</span>
+        </div>
+      </div>
+
+      <div class="panel chart-panel">
+        <div class="panel-head">
+          <div><h3><i data-lucide="award"></i>অর্জন</h3><p>পথে যত মাইলফলক</p></div>
+        </div>
+        <div class="ach-grid" id="achievements"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="container" style="padding-top:2rem;padding-bottom:2.2rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem;color:var(--ink-3);font-size:.68rem">
+  <span class="font-bn">সব ডেটা আপনার ব্রাউজারেই সংরক্ষিত থাকে — কোনো সার্ভারে যায় না।</span>
+  <span style="display:flex;align-items:center;gap:.7rem">
+    <button id="open-shortcuts" class="btn btn-ghost" style="padding:.3rem .55rem;font-size:.64rem"><i data-lucide="keyboard"></i>শর্টকাট</button>
+    <span>Made for focused minds</span>
+  </span>
+</footer>
+
+<datalist id="subject-list"></datalist>
+
+<!-- ============================================================ -->
+<!-- COMMAND PALETTE                                              -->
+<!-- ============================================================ -->
+<div id="palette-modal" class="modal">
+  <div class="modal-box">
+    <div class="palette-search">
+      <i data-lucide="search"></i>
+      <input id="palette-input" type="text" placeholder="আইটেম খুঁজুন, অথবা কমান্ড লিখুন…" autocomplete="off" spellcheck="false" />
+      <button class="icon-btn xs" data-close="palette-modal" title="বন্ধ"><i data-lucide="x"></i></button>
+    </div>
+    <div class="palette-list" id="palette-list"></div>
+    <div style="display:flex;align-items:center;gap:.4rem;padding:.55rem .9rem;border-top:1px solid var(--line);color:var(--ink-3);font-size:.64rem;flex-wrap:wrap">
+      <span class="kbd">↑</span><span class="kbd">↓</span><span class="font-bn">চলাচল</span>
+      <span class="kbd">Enter</span><span class="font-bn">বেছে নিন</span>
+      <span class="kbd">Esc</span><span class="font-bn">বন্ধ</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- ADD / EDIT ITEM                                              -->
+<!-- ============================================================ -->
+<div id="add-modal" class="modal">
+  <div class="modal-box" style="max-width:680px">
+    <div class="modal-head">
+      <h2><i data-lucide="plus-circle"></i><span id="add-heading">নতুন আইটেম</span></h2>
+      <button class="icon-btn" data-close="add-modal" title="বন্ধ"><i data-lucide="x"></i></button>
+    </div>
+    <form id="add-form" style="display:flex;flex-direction:column;min-height:0;flex:1">
+      <div class="modal-body" style="display:flex;flex-direction:column;gap:.95rem">
+        <div>
+          <label class="label">ধরন</label>
+          <div class="type-pick" id="type-pick">
+            <button type="button" data-type="text" class="on"><i data-lucide="file-text"></i>লেখা</button>
+            <button type="button" data-type="pdf"><i data-lucide="file-type-2"></i>PDF</button>
+            <button type="button" data-type="video"><i data-lucide="video"></i>ভিডিও</button>
+            <button type="button" data-type="image"><i data-lucide="image"></i>ছবি</button>
+          </div>
+          <select id="add-type" class="hidden">
+            <option value="text">লেখা</option>
+            <option value="pdf">PDF</option>
+            <option value="video">ভিডিও</option>
+            <option value="image">ছবি</option>
+          </select>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.75rem">
+          <div><label class="label">ফোল্ডার</label><select id="add-folder" class="field"></select></div>
+          <div id="add-cat-wrap"><label class="label">PDF ক্যাটাগরি</label>
+            <select id="add-cat" class="field">
+              <option value="book">PDF বই</option>
+              <option value="note">নোটস</option>
+              <option value="practice">প্র্যাকটিস শিট</option>
+            </select>
+          </div>
+        </div>
+
+        <div><label class="label">শিরোনাম *</label><input id="add-title" required class="field" placeholder="যেমন: Dengue Fever Paragraph" /></div>
+        <div><label class="label">বিষয় / টপিক</label><input id="add-subject" list="subject-list" class="field" placeholder="যেমন: English 2nd Paper" /></div>
+        <div><label class="label">ট্যাগ <span style="text-transform:none;font-weight:400">(কমা দিয়ে আলাদা করুন)</span></label><input id="add-tags" class="field" placeholder="যেমন: grammar, hsc, revision" /></div>
+
+        <div id="add-text-sec" style="display:flex;flex-direction:column;gap:.5rem">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <label class="label" style="margin:0">লেখা *</label>
+            <span id="word-count" class="faint" style="font-size:.68rem;color:var(--cyan)">0 শব্দ · ~0 মিনিট</span>
+          </div>
+          <textarea id="add-content" rows="8" class="field font-bn" placeholder="এখানে আপনার নোট, প্যারাগ্রাফ বা উত্তর লিখুন…"></textarea>
+          <details id="add-tr" class="details-soft" style="border-radius:12px;padding:.7rem .85rem;background:var(--surface-2);border:1px solid var(--line)">
+            <summary class="font-bn" style="display:flex;align-items:center;gap:.45rem;font-size:.78rem;font-weight:600"><i data-lucide="languages" style="width:15px;height:15px;color:var(--cyan)"></i>লেখাটি অন্য ভাষায় অনুবাদ করুন</summary>
+            <div id="ad-tr-slot" style="margin-top:.8rem"></div>
+          </details>
+        </div>
+
+        <div id="add-media-sec" class="hidden" style="display:flex;flex-direction:column;gap:.75rem">
+          <div class="dropzone">
+            <label class="label" id="add-file-label">ফাইল সিলেক্ট করুন</label>
+            <input id="add-file" type="file" class="file-input" />
+            <p class="font-bn faint" style="font-size:.66rem;margin-top:.4rem">ফাইলটি ব্রাউজারের IndexedDB-তে সংরক্ষিত হবে।</p>
+          </div>
+          <div><label class="label">অথবা অনলাইন লিংক (YouTube / Google Drive)</label><input id="add-url" type="url" class="field" placeholder="https://…" /></div>
+          <div><label class="label">ক্যাপশন (ঐচ্ছিক)</label><textarea id="add-caption" rows="2" class="field font-bn"></textarea></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" data-close="add-modal">বাতিল</button>
+        <button id="save-btn" type="submit" class="btn btn-primary"><i data-lucide="save"></i>সংরক্ষণ করুন</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- FOLDER                                                       -->
+<!-- ============================================================ -->
+<div id="folder-modal" class="modal">
+  <div class="modal-box" style="max-width:430px">
+    <div class="modal-head">
+      <h2><i data-lucide="folder"></i><span id="fo-heading">নতুন ফোল্ডার</span></h2>
+      <button class="icon-btn" data-close="folder-modal" title="বন্ধ"><i data-lucide="x"></i></button>
+    </div>
+    <div class="modal-body" style="display:flex;flex-direction:column;gap:1rem">
+      <div><label class="label">ফোল্ডারের নাম *</label><input id="fo-name" class="field" maxlength="30" placeholder="যেমন: Letter, Story, Grammar" /></div>
+      <div><label class="label">রং</label><div id="fo-colors" style="display:flex;flex-wrap:wrap;gap:.5rem"></div></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:.85rem">
+        <button id="fo-delete" class="hidden btn btn-danger" style="padding:.4rem .65rem;font-size:.7rem"><i data-lucide="trash-2"></i>মুছুন</button>
+        <div style="display:flex;gap:.5rem;margin-left:auto">
+          <button class="btn btn-ghost" data-close="folder-modal">বাতিল</button>
+          <button id="fo-save" class="btn btn-primary">সংরক্ষণ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- READER                                                       -->
+<!-- ============================================================ -->
+<div id="reader-modal" class="modal">
+  <div class="modal-box" style="position:relative">
+    <div class="rd-progress"><i id="reader-progress"></i></div>
+    <button class="icon-btn rd-exit" id="reader-exit-zen" title="জেন মোড বন্ধ"><i data-lucide="minimize-2"></i></button>
+
+    <div class="rd-head">
+      <div style="min-width:0">
+        <div style="display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin-bottom:.3rem">
+          <span id="reader-badge" class="badge"></span>
+          <span id="reader-folder"></span>
+          <span id="reader-subject" class="faint font-bn" style="font-size:.66rem"></span>
+          <span id="reader-meta" class="faint font-bn" style="font-size:.66rem"></span>
+        </div>
+        <h3 id="reader-title" class="font-bn" style="font-size:1.12rem;font-weight:700;line-height:1.4"></h3>
+      </div>
+      <div style="display:flex;align-items:center;gap:.32rem;flex-shrink:0">
+        <button id="reader-edit" class="icon-btn" title="সম্পাদনা"><i data-lucide="pencil"></i></button>
+        <button id="reader-print" class="icon-btn" title="প্রিন্ট"><i data-lucide="printer"></i></button>
+        <a id="reader-download" class="icon-btn hidden" title="ডাউনলোড"><i data-lucide="download"></i></a>
+        <button id="reader-zen" class="icon-btn" title="জেন মোড"><i data-lucide="maximize-2"></i></button>
+        <button class="icon-btn" data-close="reader-modal" title="বন্ধ"><i data-lucide="x"></i></button>
+      </div>
+    </div>
+
+    <div id="reader-tools" class="rd-tools">
+      <div class="seg">
+        <button id="font-down" title="ছোট করুন">A−</button>
+        <span id="font-size-label" style="padding:0 .35rem;align-self:center;font-size:.68rem;color:var(--ink-3)">18px</span>
+        <button id="font-up" title="বড় করুন">A+</button>
+      </div>
+      <button id="font-family-toggle" class="btn btn-ghost" style="padding:.35rem .55rem;font-size:.68rem" title="সেরিফ / স্যান্স"><i data-lucide="type"></i><span id="font-family-label">সেরিফ</span></button>
+      <div class="seg">
+        <button id="tts-play" title="পুরো লেখা পড়ে শোনান"><i data-lucide="play"></i></button>
+        <button id="tts-pause" title="বিরতি / আবার চালু"><i data-lucide="pause"></i></button>
+        <button id="tts-stop" title="থামান"><i data-lucide="square"></i></button>
+      </div>
+      <button id="tts-selection" class="btn btn-ghost" style="padding:.35rem .55rem;font-size:.68rem" title="সিলেক্ট করা অংশ পড়ুন"><i data-lucide="highlighter"></i>নির্বাচিত</button>
+      <span id="tts-status" class="tts-status" aria-live="polite"></span>
+      <select id="tts-rate" class="field" style="width:auto;padding:.32rem .45rem;font-size:.68rem" title="পড়ার গতি">
+        <option value="0.8">ধীর</option><option value="1" selected>স্বাভাবিক</option><option value="1.25">দ্রুত</option>
+      </select>
+      <select id="tts-voice" class="field" style="width:auto;max-width:150px;padding:.32rem .45rem;font-size:.68rem" title="ভয়েস বাছুন"></select>
+
+      <div style="display:flex;align-items:center;gap:.32rem;margin-left:auto;flex-wrap:wrap">
+        <button id="recall-btn" class="btn btn-ghost" style="padding:.35rem .55rem;font-size:.68rem" title="মুখস্থ মোড"><i data-lucide="brain"></i>মুখস্থ</button>
+        <button id="reader-star" class="toggle" title="গুরুত্বপূর্ণ"><i data-lucide="star"></i></button>
+        <button id="reader-review" class="toggle" title="পরে পড়ব"><i data-lucide="bookmark"></i></button>
+        <button id="reader-studied" class="toggle" title="পড়া শেষ"><i data-lucide="check"></i></button>
+        <button id="reader-copy" class="btn btn-ghost" style="padding:.35rem .55rem;font-size:.68rem"><i data-lucide="copy"></i>কপি</button>
+      </div>
+    </div>
+
+    <p class="tts-hint"><i data-lucide="mouse-pointer-2"></i><span>লেখা <b>সিলেক্ট করলেই</b> ওই অংশ পড়া হবে · <b>Alt + ক্লিক</b> = ওখান থেকে পড়া শুরু</span></p>
+
+    <details id="reader-tr" class="details-soft rd-tr">
+      <summary class="font-bn" style="display:flex;align-items:center;gap:.45rem;font-size:.78rem;font-weight:600;padding-top:.55rem"><i data-lucide="languages" style="width:15px;height:15px;color:var(--cyan)"></i>অন্য ভাষায় অনুবাদ করুন</summary>
+      <div id="rd-tr-slot" style="margin-top:.6rem"></div>
+    </details>
+
+    <div id="reader-scroll" class="rd-scroll"><div id="reader-body"></div></div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- BACKUP                                                       -->
+<!-- ============================================================ -->
+<div id="backup-modal" class="modal">
+  <div class="modal-box" style="max-width:620px">
+    <div class="modal-head">
+      <h2><i data-lucide="cloud"></i>ব্যাকআপ ও রিস্টোর</h2>
+      <button class="icon-btn" data-close="backup-modal" title="বন্ধ"><i data-lucide="x"></i></button>
+    </div>
+    <div class="modal-body" style="display:flex;flex-direction:column;gap:.9rem">
+      <div style="border-radius:12px;padding:.8rem .9rem;background:var(--accent-soft);border:1px solid var(--accent-line)">
+        <p class="font-bn" style="font-size:.76rem;font-weight:700;color:var(--accent-ink);margin-bottom:.25rem">সব ডেটা একটাই ফাইলে</p>
+        <p class="font-bn" style="font-size:.7rem;color:var(--ink-2);line-height:1.7">Export করলে <code>data.json</code> ডাউনলোড হবে — ফোল্ডার, ট্যাগ, নোট আর ফাইলসহ। এই ফাইলটি GitHub-এ রেখে <code>index.html</code>-এর পাশে দিলে অন্য ডিভাইসেও একই ভল্ট পাবেন।</p>
+      </div>
+
+      <div class="panel" style="padding:.8rem .9rem">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.4rem">
+          <span class="font-bn" style="font-size:.74rem;color:var(--ink-2)">ব্রাউজার স্টোরেজ</span>
+          <span id="backup-storage" class="faint" style="font-size:.68rem">হিসাব করা হচ্ছে…</span>
+        </div>
+        <div class="progress"><i id="backup-storage-bar" style="width:0%"></i></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.7rem">
+        <div class="panel" style="padding:.85rem;display:flex;flex-direction:column;justify-content:space-between;gap:.7rem">
+          <div><p class="font-bn" style="font-size:.78rem;font-weight:700">এক্সপোর্ট</p><p class="font-bn faint" style="font-size:.68rem;margin-top:.15rem">সবকিছু JSON হিসেবে</p></div>
+          <button id="export-btn" class="btn btn-primary" style="font-size:.72rem"><i data-lucide="download"></i>data.json</button>
+        </div>
+        <div class="panel" style="padding:.85rem;display:flex;flex-direction:column;justify-content:space-between;gap:.7rem">
+          <div><p class="font-bn" style="font-size:.78rem;font-weight:700">ইমপোর্ট</p><p class="font-bn faint" style="font-size:.68rem;margin-top:.15rem">আগের data.json ফিরিয়ে আনুন</p></div>
+          <label class="btn btn-ghost" style="font-size:.72rem;cursor:pointer"><i data-lucide="upload" style="color:var(--emerald)"></i>ফাইল বাছুন<input id="import-input" type="file" accept=".json,application/json" class="hidden" /></label>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- DELETE CONFIRM                                               -->
+<!-- ============================================================ -->
+<div id="delete-modal" class="modal">
+  <div class="modal-box" style="max-width:390px">
+    <div style="padding:1.5rem 1.4rem;text-align:center">
+      <div style="width:50px;height:50px;border-radius:14px;margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;background:rgba(251,113,133,.13);color:var(--rose)"><i data-lucide="trash-2" style="width:22px;height:22px"></i></div>
+      <h3 id="del-title" class="font-bn" style="font-size:.98rem;font-weight:700">আপনি কি নিশ্চিত?</h3>
+      <p id="del-text" class="font-bn faint" style="font-size:.72rem;margin-top:.35rem;line-height:1.65"></p>
+      <div style="display:flex;justify-content:center;gap:.55rem;margin-top:1.25rem">
+        <button class="btn btn-ghost" data-close="delete-modal">না</button>
+        <button id="confirm-delete" class="btn btn-danger">হ্যাঁ, মুছুন</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SHORTCUTS                                                    -->
+<!-- ============================================================ -->
+<div id="shortcuts-modal" class="modal">
+  <div class="modal-box" style="max-width:440px">
+    <div class="modal-head">
+      <h2><i data-lucide="keyboard"></i>কীবোর্ড শর্টকাট</h2>
+      <button class="icon-btn" data-close="shortcuts-modal" title="বন্ধ"><i data-lucide="x"></i></button>
+    </div>
+    <div class="modal-body" style="display:flex;flex-direction:column;gap:.55rem">
+      <div class="font-bn" style="display:flex;justify-content:space-between;font-size:.78rem"><span>কমান্ড প্যালেট</span><span><span class="kbd">Ctrl</span> <span class="kbd">K</span></span></div>
+      <div class="font-bn" style="display:flex;justify-content:space-between;font-size:.78rem"><span>সার্চ</span><span class="kbd">/</span></div>
+      <div class="font-bn" style="display:flex;justify-content:space-between;font-size:.78rem"><span>নতুন আইটেম</span><span class="kbd">N</span></div>
+      <div class="font-bn" style="display:flex;justify-content:space-between;font-size:.78rem"><span>ভল্ট</span><span class="kbd">1</span></div>
+      <div class="font-bn" style="display:flex;justify-content:space-between;font-size:.78rem"><span>স্টাডি হাব</span><span class="kbd">2</span></div>
+      <div class="font-bn" style="display:flex;justify-content:space-between;font-size:.78rem"><span>পরিসংখ্যান</span><span class="kbd">3</span></div>
+      <div class="font-bn" style="display:flex;justify-content:space-between;font-size:.78rem"><span>মোডাল / জেন মোড বন্ধ</span><span class="kbd">Esc</span></div>
+      <div class="font-bn" style="display:flex;justify-content:space-between;font-size:.78rem"><span>পোমোডোরো শুরু / থামান</span><span class="kbd">P</span></div>
+      <div class="font-bn" style="display:flex;justify-content:space-between;font-size:.78rem"><span>পড়া শুরু / থামান (রিডার)</span><span><span class="kbd">Play</span> / <span class="kbd">Stop</span></span></div>
+      <div class="font-bn" style="display:flex;justify-content:space-between;font-size:.78rem"><span>সিলেক্ট করা অংশ পড়া</span><span class="kbd">মাউস সিলেক্ট</span></div>
+      <div class="font-bn" style="display:flex;justify-content:space-between;font-size:.78rem"><span>ওখান থেকে পড়া শুরু</span><span><span class="kbd">Alt</span> + ক্লিক</span></div>
+      <div class="font-bn" style="display:flex;justify-content:space-between;font-size:.78rem"><span>এই তালিকা</span><span class="kbd">?</span></div>
+    </div>
+  </div>
+</div>
+
+<div id="lightbox" class="lightbox"><img id="lightbox-img" alt="" /></div>
+<div id="toasts"></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <script src="app.js?v=2"></script>
+</body>
+</html>
